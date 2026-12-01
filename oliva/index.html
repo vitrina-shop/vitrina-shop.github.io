@@ -132,6 +132,45 @@ summary:focus-visible{outline-color:var(--olive)}
   .mobile-cta .btn{flex:1;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== анкета-заявка ===== */
+.qz{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(20,16,20,.62);padding:16px}
+.qz.open{display:flex}
+.qz-box{position:relative;width:min(560px,100%);max-height:calc(100svh - 32px);overflow:auto;background:var(--qz-bg);color:var(--qz-fg);border:1.5px solid var(--qz-line);border-radius:var(--qz-r-box);padding:28px clamp(20px,5vw,40px) 26px;display:flex;flex-direction:column;font-family:var(--qz-font);font-size:clamp(17px,2.4vw,19px);line-height:1.45;text-align:left}
+.qz-x{position:absolute;right:8px;top:4px;background:none;border:0;color:var(--qz-fg);font-size:34px;line-height:1;cursor:pointer;padding:6px 10px}
+.qz-head{font-size:15px;opacity:.8;margin:0}
+.qz-bar{height:4px;background:var(--qz-soft);margin:6px 0 22px;border-radius:4px;overflow:hidden}
+.qz-bar i{display:block;height:100%;width:0;background:var(--qz-accent);transition:width .3s}
+.qz-set{display:flex;gap:14px;align-items:center;border:1.5px solid var(--qz-line);border-radius:var(--qz-r);padding:10px;margin:0 0 20px}
+.qz-set img{width:60px;height:76px;object-fit:cover;flex:none;border-radius:calc(var(--qz-r) / 2)}
+.qz-set b{display:block;font-weight:600}
+.qz h2{margin:0 0 18px;font-family:var(--qz-font);font-weight:400;font-size:clamp(25px,5vw,32px);line-height:1.2;color:var(--qz-fg);text-transform:none;letter-spacing:0}
+.qz h2 .qh{font-family:var(--qz-hand);font-size:var(--qz-hand-size,1.15em);color:var(--qz-accent);font-weight:400}
+.qz-opts{display:grid;gap:10px}
+.qz-opt{display:flex;align-items:center;gap:14px;min-height:54px;padding:8px 18px;border:1.5px solid var(--qz-line);border-radius:var(--qz-r);cursor:pointer;background:transparent}
+.qz-opt input{appearance:none;-webkit-appearance:none;width:22px;height:22px;border:1.5px solid var(--qz-accent);border-radius:50%;margin:0;flex:none;display:grid;place-items:center;background:transparent}
+.qz-opt input:checked::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--qz-accent)}
+.qz-opt:has(input:checked){background:var(--qz-soft);border-color:var(--qz-accent)}
+.qz-fld{display:block;margin-bottom:14px}
+.qz-fld span,.qz-lbl{display:block;font-size:15px;opacity:.8;margin:0 0 6px}
+.qz-fld input,.qz-fld textarea{width:100%;min-height:54px;background:var(--qz-soft);border:1.5px solid var(--qz-line);border-radius:var(--qz-r);color:var(--qz-fg);font:inherit;padding:12px 16px}
+.qz-fld textarea{min-height:110px;resize:vertical}
+.qz-fld input::placeholder,.qz-fld textarea::placeholder{color:var(--qz-fg);opacity:.45}
+.qz-fld input:focus,.qz-fld textarea:focus,.qz-opt:focus-within{outline:2px solid var(--qz-accent);outline-offset:2px}
+.qz-fld input[type=date]{color-scheme:var(--qz-scheme,light)}
+.qz-err{color:var(--qz-err,#C0392B);font-size:15px;min-height:1.4em;margin:8px 0 0}
+.qz-nav{display:flex;gap:12px;margin-top:20px}
+.qz-b{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 24px;border:1.5px solid var(--qz-accent);border-radius:var(--qz-r-btn);font:inherit;font-size:clamp(16px,2.2vw,19px);cursor:pointer;text-decoration:none;letter-spacing:.02em}
+.qz-b.fill{flex:1;background:var(--qz-accent);color:var(--qz-on-accent)}
+.qz-b.line{background:transparent;color:var(--qz-fg);width:100%;margin-top:12px}
+.qz-b.back{width:58px;flex:none;padding:0;background:transparent;color:var(--qz-fg);font-size:22px}
+.qz-b:disabled{opacity:.6;cursor:wait}
+.qz-done{text-align:center}
+.qz-done .qh{font-family:var(--qz-hand);font-size:clamp(44px,10vw,64px);color:var(--qz-accent);display:block;margin:6px 0 12px;line-height:1.1}
+.qz-done p{margin:0 0 18px}
+body.qz-lock{overflow:hidden}
+@media(max-width:600px){.qz{padding:0;align-items:stretch}.qz-box{max-height:none;height:100svh;border:0;border-radius:0}}
+.qz{--qz-bg:var(--olive);--qz-fg:var(--pink);--qz-line:rgba(246,226,234,.55);--qz-soft:rgba(246,226,234,.12);--qz-accent:var(--pink);--qz-on-accent:var(--olive);--qz-font:'Radcliffe','Digits',Georgia,serif;--qz-hand:'Pushkin',cursive;--qz-r:0;--qz-r-btn:0;--qz-r-box:0;--qz-scheme:dark;--qz-err:#ffd0dc}
 </style>
 </head>
 <body>
@@ -147,7 +186,7 @@ summary:focus-visible{outline-color:var(--olive)}
 <section class="wrap intro">
   <p>Мы собираем композиции из шаров для выписок, дней рождения и самых важных дней. Каждый набор — бережно, вручную, с особым вниманием к деталям.</p>
   <div class="btns">
-    <a class="btn fill" href="https://t.me/mig_sgt_bot" target="_blank" rel="noopener">Заказать в Telegram</a>
+    <a class="btn fill" href="#zayavka" data-quiz>Оставить заявку</a>
     <a class="btn line" href="https://max.ru/se14687170_bot" target="_blank" rel="noopener">Написать в MAX</a>
   </div>
 </section>
@@ -173,7 +212,7 @@ summary:focus-visible{outline-color:var(--olive)}
 <div class="ptitle" id="how"><div class="wrap"><h2 class="pk">Как заказать?</h2></div></div>
 <section class="wrap steps">
   <div class="step"><h3><span class="pk">1.</span>Выберите набор</h3><p>Из каталога или пришлите фото — соберём похожий.</p></div>
-  <div class="step"><h3><span class="pk">2.</span>Оставьте заявку</h3><p>Бот спросит адрес, дату и пожелания. Лучше за 2–3 дня.</p></div>
+  <div class="step"><h3><span class="pk">2.</span>Оставьте заявку</h3><p>Ответьте на пару вопросов на сайте — заявка сразу придёт мастеру. Лучше за 2–3 дня.</p></div>
   <div class="step"><h3><span class="pk">3.</span>Внесите предоплату</h3><p>50% фиксируют дату — и праздник ваш.</p></div>
 </section>
 
@@ -191,7 +230,7 @@ summary:focus-visible{outline-color:var(--olive)}
 
 <section class="wrap contacts" id="contacts">
   <h2>Бережно соберём<span class="pk">ваш праздник</span></h2>
-  <a class="btn fill" href="https://t.me/mig_sgt_bot" target="_blank" rel="noopener">оставить заявку</a>
+  <a class="btn fill" href="#zayavka" data-quiz>оставить заявку</a>
   <ul class="links">
     <li><a href="https://t.me/mig_sgt_bot" target="_blank" rel="noopener"><span>Помощник в TG</span><span>@mig_sgt_bot</span></a></li>
     <li><a href="https://max.ru/se14687170_bot" target="_blank" rel="noopener"><span>Помощник в MAX</span><span>написать</span></a></li>
@@ -200,7 +239,7 @@ summary:focus-visible{outline-color:var(--olive)}
   </ul>
   <div class="foot"><span class="brand"><span class="pk">Миг</span><span>студия шаров</span></span><span class="city">Сургут</span></div>
 </section>
-<div class="mobile-cta"><a class="btn fill" href="https://t.me/mig_sgt_bot" target="_blank" rel="noopener">Заказать в Telegram</a></div>
+<div class="mobile-cta"><a class="btn fill" href="#zayavka" data-quiz>Оставить заявку</a></div>
 
 <script>
 {
@@ -260,7 +299,7 @@ summary:focus-visible{outline-color:var(--olive)}
     grid.innerHTML = list.map(i =>
       '<article class="card"><div class="ph">' + (toImg(i.photo) ? '<img loading="lazy" referrerpolicy="no-referrer" src="' + esc(toImg(i.photo)) + '" alt="' + esc(i.name) + '">' : '') + '</div>' +
       '<h3>' + esc(i.name) + '</h3><p class="price">' + esc(price(i.price)) + '</p>' +
-      '<a class="want" href="' + BOT + '" target="_blank" rel="noopener">хочу такой</a></article>').join('');
+      '<a class="want" href="#zayavka" data-quiz data-name="' + esc(i.name) + '" data-price="' + esc(price(i.price)) + '" data-photo="' + esc(toImg(i.photo)) + '">хочу такой</a></article>').join('');
   }
   function renderCollections(){
     const list = data.collections || [];
@@ -270,7 +309,7 @@ summary:focus-visible{outline-color:var(--olive)}
       '<div class="wrap body">' + (i.desc ? '<p class="desc">' + esc(i.desc) + '</p>' : '<span></span>') +
       (price(i.price) ? '<p class="price">' + esc(price(i.price)) + '</p>' : '') +
       (i.note ? '<p class="note pk">' + esc(pk(i.note)) + '</p>' : '') +
-      '<a class="want" href="' + BOT + '" target="_blank" rel="noopener">хочу такой</a></div></article>').join('');
+      '<a class="want" href="#zayavka" data-quiz data-name="' + esc(i.name) + '" data-price="' + esc(price(i.price)) + '" data-photo="' + esc(toImg(i.photo)) + '">хочу такой</a></div></article>').join('');
   }
   tabs.addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) { current = b.dataset.cat; renderCatalog(); } });
   addEventListener('resize', () => { tabs.style.gridTemplateColumns = window.innerWidth > 600 ? 'repeat(' + tabs.children.length + ',minmax(0,1fr))' : ''; });
@@ -294,6 +333,115 @@ summary:focus-visible{outline-color:var(--olive)}
     fetch(CONTENT_API + '?t=' + Date.now(), {redirect:'follow', cache:'no-store'}).then(r => r.json())
       .then(d => { apply(d); try { localStorage.setItem(KEY, JSON.stringify(d)); } catch(e) {} }).catch(() => {});
   }
+}
+</script>
+
+<div class="qz" id="qz" role="dialog" aria-modal="true" aria-label="Заявка">
+  <form class="qz-box" id="qzForm" novalidate>
+    <button class="qz-x" type="button" aria-label="Закрыть" data-close>×</button>
+    <p class="qz-head" id="qzHead"></p>
+    <div class="qz-bar"><i id="qzBar"></i></div>
+    <div id="qzBody"></div>
+    <p class="qz-err" id="qzErr" role="alert"></p>
+    <div class="qz-nav" id="qzNav">
+      <button class="qz-b back" type="button" id="qzBack" aria-label="Назад">←</button>
+      <button class="qz-b fill" type="submit" id="qzNext">Далее →</button>
+    </div>
+  </form>
+</div>
+
+<script>
+{
+  // ===== АНКЕТА-ЗАЯВКА: куда отправлять (ссылка /exec таблицы сайта) =====
+  const LEAD_API = '';
+  const TG = 'https://t.me/mig_sgt_bot', MAX = 'https://max.ru/se14687170_bot';
+  const $ = id => document.getElementById(id);
+  const qz = $('qz'), body = $('qzBody'), err = $('qzErr');
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const hand = s => String(s).replace(/ё/g,'е');
+  const radio = (name, list) => '<div class="qz-opts">' + list.map(v => '<label class="qz-opt"><input type="radio" name="' + name + '" value="' + esc(v) + '"><span>' + esc(v) + '</span></label>').join('') + '</div>';
+  const title = (a, b) => '<h2>' + a + ' <span class="qh">' + hand(b) + '</span></h2>';
+  const t0 = new Date(); t0.setMinutes(t0.getMinutes() - t0.getTimezoneOffset());
+  const minDate = t0.toISOString().slice(0, 10);
+  let a = {}, set = null, step = 0, last = null;
+
+  const STEPS = [
+    {html:() => title('Для какого', 'праздника?') + radio('occasion', ['Выписка из роддома','День рождения ребёнка','День рождения взрослого','Гендер-пати','Свадьба, годовщина','Другой повод']),
+     check:f => f.occasion ? '' : 'Выберите вариант', auto:'occasion'},
+    {html:() => title('Когда', 'праздник?') + '<label class="qz-fld"><span>Дата</span><input type="date" name="date" min="' + minDate + '"></label>' +
+       '<p class="qz-lbl">Удобное время</p>' + radio('time', ['Утро, до 12:00','День, 12–17','Вечер, после 17','Неважно']),
+     check:f => !f.date ? 'Укажите дату' : (!f.time ? 'Выберите время' : '')},
+    {skip:() => !!set, html:() => title('Какой бюджет', 'комфортен?') + radio('budget', ['До 5 000 ₽','5 000 – 10 000 ₽','10 000 – 15 000 ₽','От 15 000 ₽','Пока не знаю — подскажите']),
+     check:f => f.budget ? '' : 'Выберите вариант', auto:'budget'},
+    {html:() => title('Как', 'получить?') + radio('delivery', ['Доставка','Самовывоз']) +
+       '<label class="qz-fld" style="margin-top:14px"><span>Адрес доставки</span><input name="address" autocomplete="street-address" placeholder="Улица, дом, подъезд"></label>',
+     check:f => !f.delivery ? 'Выберите вариант' : (f.delivery === 'Доставка' && !f.address ? 'Укажите адрес' : '')},
+    {html:() => title('Есть', 'пожелания?') + '<label class="qz-fld"><span>Цвета, имя или надпись на шаре — необязательно</span><textarea name="wish" placeholder="Например: нежно-голубой, имя Миша, цифра 1"></textarea></label>',
+     check:() => ''},
+    {html:() => title('Куда прислать', 'ответ?') + '<label class="qz-fld"><span>Имя</span><input name="name" autocomplete="given-name"></label>' +
+       '<label class="qz-fld"><span>Телефон</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (900) 000-00-00"></label>' +
+       '<p class="qz-lbl">Как удобнее связаться</p>' + radio('channel', ['Telegram','MAX','Позвонить']),
+     check:f => !f.name ? 'Напишите имя' : (String(f.phone || '').replace(/\D/g, '').length < 11 ? 'Проверьте телефон' : (!f.channel ? 'Выберите, как связаться' : ''))}
+  ];
+  const active = () => STEPS.filter(s => !(s.skip && s.skip()));
+  const read = () => new FormData($('qzForm')).forEach((v, k) => { a[k] = String(v).trim(); });
+  function render(){
+    const list = active(), s = list[step];
+    $('qzBar').style.width = Math.round(step / list.length * 100) + '%';
+    $('qzHead').textContent = 'Шаг ' + (step + 1) + ' из ' + list.length;
+    body.innerHTML = (set ? '<div class="qz-set">' + (set.photo ? '<img src="' + esc(set.photo) + '" alt="" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
+      '<div><b>' + esc(set.name) + '</b>' + esc(set.price) + '</div></div>' : '') + s.html();
+    body.querySelectorAll('input,textarea').forEach(el => { const v = a[el.name]; if (v == null) return; if (el.type === 'radio') el.checked = el.value === v; else el.value = v; });
+    err.textContent = '';
+    $('qzBack').style.display = step ? '' : 'none';
+    $('qzNext').textContent = step === list.length - 1 ? 'Отправить заявку' : 'Далее →';
+    $('qzNav').style.display = '';
+    $('qzForm').scrollTop = 0;
+  }
+  function done(ok){
+    $('qzBar').style.width = '100%'; $('qzHead').textContent = ''; $('qzNav').style.display = 'none'; err.textContent = '';
+    body.innerHTML = '<div class="qz-done"><span class="qh">' + hand(ok ? 'Спасибо!' : 'Почти...') + '</span>' +
+      (ok ? '<p>Заявка у мастера. Скоро свяжемся с вами и пришлём реквизиты для предоплаты.</p>'
+          : '<p>Не получилось отправить заявку. Напишите нам напрямую — ответим быстро.</p>') +
+      (TG ? '<a class="qz-b line" href="' + TG + '" target="_blank" rel="noopener">Написать в Telegram</a>' : '') +
+      (MAX ? '<a class="qz-b line" href="' + MAX + '" target="_blank" rel="noopener">Написать в MAX</a>' : '') + '</div>';
+  }
+  async function send(){
+    const lead = Object.assign({set: set ? set.name : '', price: set ? set.price : ''}, a);
+    if (!/^https:\/\/script\.google\.com\//.test(LEAD_API)) { console.log('Заявка (пример, не отправлена): ' + JSON.stringify(lead)); return true; }
+    try { await fetch(LEAD_API, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({lead})}); return true; }
+    catch (e) { return false; }
+  }
+  function open(el){
+    set = el && el.dataset.name ? {name:el.dataset.name, price:el.dataset.price || '', photo:el.dataset.photo || ''} : null;
+    a = {}; step = 0; last = el;
+    qz.classList.add('open'); document.body.classList.add('qz-lock'); render();
+  }
+  function close(){ qz.classList.remove('open'); document.body.classList.remove('qz-lock'); if (last && last.focus) last.focus(); }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-quiz]'); if (b) { e.preventDefault(); open(b); } });
+  qz.addEventListener('click', e => { if (e.target === qz || e.target.closest('[data-close]')) close(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && qz.classList.contains('open')) close(); });
+  $('qzBack').addEventListener('click', () => { read(); if (step) { step--; render(); } });
+  body.addEventListener('change', e => {
+    const s = active()[step];
+    if (e.target.type !== 'radio' || e.target.name !== s.auto) return;
+    read(); if (!s.check(a)) setTimeout(() => { step++; render(); }, 180);
+  });
+  body.addEventListener('input', e => {
+    if (e.target.name !== 'phone') return;
+    let d = e.target.value.replace(/\D/g, ''); if (d[0] === '8') d = '7' + d.slice(1); if (d && d[0] !== '7') d = '7' + d; d = d.slice(0, 11);
+    const p = [d.slice(1,4), d.slice(4,7), d.slice(7,9), d.slice(9,11)];
+    e.target.value = d ? '+7' + (p[0] ? ' (' + p[0] : '') + (p[1] ? ') ' + p[1] : '') + (p[2] ? '-' + p[2] : '') + (p[3] ? '-' + p[3] : '') : '';
+  });
+  $('qzForm').addEventListener('submit', async e => {
+    e.preventDefault(); read();
+    const list = active(), msg = list[step].check(a);
+    if (msg) { err.textContent = msg; return; }
+    if (step < list.length - 1) { step++; render(); return; }
+    $('qzNext').disabled = true; $('qzNext').textContent = 'Отправляем...';
+    const ok = await send(); $('qzNext').disabled = false; done(ok);
+  });
+  if (location.hash === '#zayavka') open(null);
 }
 </script>
 </body>
