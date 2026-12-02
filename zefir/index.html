@@ -191,6 +191,13 @@ footer{background:var(--orange);color:var(--milk);text-align:center;padding:10px
 .qz-done .qh{font-family:var(--qz-hand);font-size:clamp(44px,10vw,64px);color:var(--qz-accent);display:block;margin:6px 0 12px;line-height:1.1}
 .qz-done p{margin:0 0 18px}
 body.qz-lock{overflow:hidden}
+.qz-card{text-align:left;margin-top:20px;padding:18px;border:1.5px dashed var(--qz-line);border-radius:var(--qz-r);font-size:15px;line-height:1.5}
+.qz-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.qz-check{display:flex;gap:12px;align-items:flex-start;margin-top:14px;font-size:14px;line-height:1.4;cursor:pointer}
+.qz-check input{appearance:none;-webkit-appearance:none;width:22px;height:22px;flex:none;border:1.5px solid var(--qz-accent);border-radius:6px;margin:1px 0 0;display:grid;place-items:center;background:transparent}
+.qz-check input:checked{background:var(--qz-accent)}
+.qz-check input:checked::after{content:"";width:6px;height:11px;border:solid var(--qz-on-accent);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.qz-check a{color:inherit;text-decoration:underline}
 @media(max-width:600px){.qz{padding:0;align-items:stretch}.qz-box{max-height:none;height:100svh;border:0;border-radius:0}}
 .qz{--qz-bg:var(--milk);--qz-fg:#6A3B86;--qz-line:var(--lav);--qz-soft:rgba(212,181,246,.22);--qz-accent:var(--pink);--qz-on-accent:#fff;--qz-font:'Manrope',system-ui,sans-serif;--qz-hand:'Sansterdam',cursive;--qz-r:18px;--qz-r-btn:999px;--qz-r-box:28px}
 </style>
@@ -425,7 +432,12 @@ body.qz-lock{overflow:hidden}
 <script>
 {
   // ===== АНКЕТА-ЗАЯВКА: куда отправлять (ссылка /exec таблицы сайта) =====
-  const LEAD_API = '';
+  const LEAD_API = '';          // функция Yandex Cloud: https://functions.yandexcloud.net/...?route=lead
+  const SITE_CODE = 'demo';         // код сайта в настройках функции (SITES)
+  const POLICY_URL = '';      // страница политики конфиденциальности
+  const PD_TEXT = 'Даю согласие на обработку персональных данных для выполнения заказа';
+  const REMIND_TEXT = 'Напомнить мне об этом празднике в следующем году — согласен(на) на информационные и рекламные сообщения';
+  const POLICY_VER = '2026-12-02';
   const TG = 'https://t.me/mig_sgt_bot', MAX = 'https://max.ru/se14687170_bot';
   const $ = id => document.getElementById(id);
   const qz = $('qz'), body = $('qzBody'), err = $('qzErr');
@@ -452,23 +464,38 @@ body.qz-lock{overflow:hidden}
      check:() => ''},
     {html:() => title('Куда прислать', 'ответ?') + '<label class="qz-fld"><span>Имя</span><input name="name" autocomplete="given-name"></label>' +
        '<label class="qz-fld"><span>Телефон</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (900) 000-00-00"></label>' +
-       '<p class="qz-lbl">Как удобнее связаться</p>' + radio('channel', ['Telegram','MAX','Позвонить']),
-     check:f => !f.name ? 'Напишите имя' : (String(f.phone || '').replace(/\D/g, '').length < 11 ? 'Проверьте телефон' : (!f.channel ? 'Выберите, как связаться' : ''))}
+       '<p class="qz-lbl">Как удобнее связаться</p>' + radio('channel', ['Telegram','MAX','Позвонить']) +
+       '<input class="qz-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+       '<label class="qz-check"><input type="checkbox" name="pd" value="1"><span>' + PD_TEXT + ' ' +
+         (POLICY_URL ? '(<a href="' + POLICY_URL + '" target="_blank" rel="noopener">политика конфиденциальности</a>)' : '') + '</span></label>' +
+       '<label class="qz-check"><input type="checkbox" name="remind" value="1"><span>' + REMIND_TEXT + '</span></label>',
+     check:f => !f.name ? 'Напишите имя' : (String(f.phone || '').replace(/\D/g, '').length < 11 ? 'Проверьте телефон' :
+       (!f.channel ? 'Выберите, как связаться' : (!f.pd ? 'Нужно согласие на обработку данных' : '')))}
   ];
   const active = () => STEPS.filter(s => !(s.skip && s.skip()));
-  const read = () => new FormData($('qzForm')).forEach((v, k) => { a[k] = String(v).trim(); });
+  const read = () => { body.querySelectorAll('input[type=checkbox]').forEach(el => delete a[el.name]); new FormData($('qzForm')).forEach((v, k) => { a[k] = String(v).trim(); }); };
   function render(){
     const list = active(), s = list[step];
     $('qzBar').style.width = Math.round(step / list.length * 100) + '%';
     $('qzHead').textContent = 'Шаг ' + (step + 1) + ' из ' + list.length;
     body.innerHTML = (set ? '<div class="qz-set">' + (set.photo ? '<img src="' + esc(set.photo) + '" alt="" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
-      '<div><b>' + esc(set.name) + '</b>' + esc(set.price) + '</div></div>' : '') + s.html();
-    body.querySelectorAll('input,textarea').forEach(el => { const v = a[el.name]; if (v == null) return; if (el.type === 'radio') el.checked = el.value === v; else el.value = v; });
+      '<div><b>' + esc(set.name) + '</b>' + esc(set.price) + (a.extra ? '<br>+ ' + esc(a.extra) : '') + '</div></div>' : '') + s.html();
+    body.querySelectorAll('input,textarea').forEach(el => { const v = a[el.name]; if (v == null) return; if (el.type === 'radio' || el.type === 'checkbox') el.checked = el.value === v; else el.value = v; });
     err.textContent = '';
     $('qzBack').style.display = step ? '' : 'none';
     $('qzNext').textContent = step === list.length - 1 ? 'Отправить заявку' : 'Далее →';
     $('qzNav').style.display = '';
     $('qzForm').scrollTop = 0;
+  }
+  function masterCard(){
+    const l = Object.assign({set: set ? set.name : '', price: set ? set.price : ''}, a);
+    const d = /^\d{4}-\d{2}-\d{2}$/.test(l.date || '') ? l.date.split('-').reverse().join('.') : (l.date || '');
+    const row = (k, v) => v ? '<b>' + k + ':</b> ' + esc(v) + '<br>' : '';
+    return '<div class="qz-card"><p class="qz-lbl" style="margin:0 0 8px">👇 Так заявку видит мастер</p>🎈 <b>Новая заявка</b><br><br>' +
+      row('Набор', [l.set, l.price].filter(Boolean).join(' — ')) + row('Дополнительно', l.extra) + row('Повод', l.occasion) +
+      row('Бюджет', l.budget) + row('Дата', [d, l.time].filter(Boolean).join(', ')) + row('Получение', [l.delivery, l.address].filter(Boolean).join(' — ')) +
+      row('Пожелания', l.wish) + '<br>' + row('Имя', l.name) + row('Телефон', l.phone) + row('Связаться', l.channel) +
+      row('Напомнить через год', l.remind === '1' ? 'да ✅' : '') + '</div>';
   }
   function done(ok){
     $('qzBar').style.width = '100%'; $('qzHead').textContent = ''; $('qzNav').style.display = 'none'; err.textContent = '';
@@ -476,18 +503,37 @@ body.qz-lock{overflow:hidden}
       (ok ? '<p>Заявка у мастера. Скоро свяжемся с вами и пришлём реквизиты для предоплаты.</p>'
           : '<p>Не получилось отправить заявку. Напишите нам напрямую — ответим быстро.</p>') +
       (TG ? '<a class="qz-b line" href="' + TG + '" target="_blank" rel="noopener">Написать в Telegram</a>' : '') +
-      (MAX ? '<a class="qz-b line" href="' + MAX + '" target="_blank" rel="noopener">Написать в MAX</a>' : '') + '</div>';
+      (MAX ? '<a class="qz-b line" href="' + MAX + '" target="_blank" rel="noopener">Написать в MAX</a>' : '') +
+      (!/^https:\/\/functions\.yandexcloud\.net\//.test(LEAD_API) && ok ? masterCard() : '') + '</div>';
   }
   async function send(){
     const lead = Object.assign({set: set ? set.name : '', price: set ? set.price : ''}, a);
-    if (!/^https:\/\/script\.google\.com\//.test(LEAD_API)) { console.log('Заявка (пример, не отправлена): ' + JSON.stringify(lead)); return true; }
-    try { await fetch(LEAD_API, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({lead})}); return true; }
-    catch (e) { return false; }
+    const consent = {pd: a.pd === '1', pd_text: PD_TEXT + ' (политика, ред. ' + POLICY_VER + ')', policy_url: POLICY_URL, remind: a.remind === '1', remind_text: REMIND_TEXT};
+    delete lead.pd; delete lead.remind;
+    if (!/^https:\/\/functions\.yandexcloud\.net\//.test(LEAD_API)) { console.log('Заявка (пример, не отправлена): ' + JSON.stringify({site: SITE_CODE, lead, consent})); return true; }
+    try {
+      const r = await fetch(LEAD_API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({site: SITE_CODE, lead, consent})});
+      const j = await r.json().catch(() => ({}));
+      return j.ok !== false;
+    } catch (e) { return false; }
   }
-  function open(el){
+  function open(el, preset){
     set = el && el.dataset.name ? {name:el.dataset.name, price:el.dataset.price || '', photo:el.dataset.photo || ''} : null;
     a = {}; step = 0; last = el;
+    if (preset) {
+      set = preset.set; a = preset.a;
+      const list = active(); step = list.findIndex(s => s.check(a)); if (step < 0) step = list.length - 1;
+    }
     qz.classList.add('open'); document.body.classList.add('qz-lock'); render();
+  }
+  // Заявка из бота: ссылка вида ?z=1&set=...&price=...&occasion=...&date=ГГГГ-ММ-ДД&time=...&delivery=...&extra=...
+  function fromUrl(){
+    const p = new URLSearchParams(location.search);
+    if (!p.get('z')) return false;
+    const pa = {source: p.get('src') || 'бот'};
+    ['occasion','date','time','delivery','budget','extra','wish'].forEach(k => { if (p.get(k)) pa[k] = p.get(k).slice(0, 200); });
+    open(null, {set: p.get('set') ? {name: p.get('set').slice(0, 120), price: (p.get('price') || '').slice(0, 40), photo: ''} : null, a: pa});
+    return true;
   }
   function close(){ qz.classList.remove('open'); document.body.classList.remove('qz-lock'); if (last && last.focus) last.focus(); }
   document.addEventListener('click', e => { const b = e.target.closest('[data-quiz]'); if (b) { e.preventDefault(); open(b); } });
@@ -513,7 +559,7 @@ body.qz-lock{overflow:hidden}
     $('qzNext').disabled = true; $('qzNext').textContent = 'Отправляем...';
     const ok = await send(); $('qzNext').disabled = false; done(ok);
   });
-  if (location.hash === '#zayavka') open(null);
+  if (!fromUrl() && location.hash === '#zayavka') open(null);
 }
 </script>
 </body>
