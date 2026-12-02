@@ -59,7 +59,10 @@ var OPEN={};function tg(id){OPEN[id]=!OPEN[id];document.getElementById('c'+id).c
 function sv(id){var i=D.filter(function(x){return x.id===id})[0];
  i.status=document.getElementById('s'+id).value;i.amount=String(document.getElementById('a'+id).value).replace(/[^\d]/g,'');i.note=document.getElementById('n'+id).value;
  OPEN[id]=true;stats();draw();var o=document.getElementById('o'+id);if(o)o.textContent='Сохранено ✓'}
-try{var NL=JSON.parse(localStorage.getItem('vitrina_demo_lead')||'null');if(NL&&NL.name){D.unshift({id:'00-001-demo',at:new Date().toISOString(),l:NL,remind:NL.remind==='1',status:'Новая',note:'',amount:''});OPEN['00-001-demo']=true}}catch(e){}
+var TK=(location.search.match(/[?&]t=([a-z0-9]{10,24})/)||[])[1];try{TK=TK||localStorage.getItem('vitrina_demo_token')}catch(e){}
+function addLocal(){try{var NL=JSON.parse(localStorage.getItem('vitrina_demo_lead')||'null');if(NL&&NL.name){D.unshift({id:'00-001-demo',at:new Date().toISOString(),l:NL,remind:NL.remind==='1',status:'Новая',note:'',amount:''});OPEN['00-001-demo']=true}}catch(e){}}
+if(TK){fetch('https://functions.yandexcloud.net/d4egola8a62j40ob4mvl?route=demo-leads&t='+TK).then(function(r){return r.json()}).then(function(j){
+ if(j.items&&j.items.length){j.items.forEach(function(x){OPEN[x.id]=true});D=j.items.concat(D)}else addLocal();stats();draw()}).catch(function(){addLocal();stats();draw()})}else addLocal();
 document.getElementById('chips').onclick=function(ev){var f=ev.target.getAttribute('data-f');if(f){F=f;chips();draw()}};
 document.getElementById('q').oninput=draw;chips();stats();draw();
 </script></body></html>

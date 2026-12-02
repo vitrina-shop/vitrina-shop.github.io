@@ -203,6 +203,29 @@ body.qz-lock{overflow:hidden}
 </style>
 </head>
 <body>
+<div id="vdemo" style="font:14px/1.4 system-ui,-apple-system,sans-serif;background:#3B2016;color:#FBF6F1;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;text-align:center;position:relative;z-index:50">
+<span>Вы мастер? Подключите уведомления и получите заявку как мастер:</span>
+<a id="vdMax" target="_blank" rel="noopener" style="background:#FBF6F1;color:#3B2016;border-radius:999px;padding:5px 14px;text-decoration:none;font-weight:600">MAX</a>
+<a id="vdTg" target="_blank" rel="noopener" style="background:#FBF6F1;color:#3B2016;border-radius:999px;padding:5px 14px;text-decoration:none;font-weight:600">Telegram</a>
+<span id="vdSt" style="opacity:.85"></span>
+</div>
+<script>
+(function(){
+  var FN='https://functions.yandexcloud.net/d4egola8a62j40ob4mvl', MAXBOT='se14687170_1_bot', TGBOT='';
+  var t; try{t=localStorage.getItem('vitrina_demo_token')}catch(e){}
+  if(!t){t=(Date.now().toString(36)+Math.random().toString(36).slice(2,10)).slice(0,16);try{localStorage.setItem('vitrina_demo_token',t)}catch(e){}}
+  var mx=document.getElementById('vdMax'),tg=document.getElementById('vdTg'),st=document.getElementById('vdSt');
+  mx.href='https://max.ru/'+MAXBOT+'?start=d_'+t;
+  if(TGBOT)tg.href='https://t.me/'+TGBOT+'?start=d_'+t;else tg.style.display='none';
+  function check(){fetch(FN+'?route=demo-status&t='+t).then(function(r){return r.json()}).then(function(j){
+    var on=[];if(j.max)on.push('MAX');if(j.tg)on.push('Telegram');
+    st.textContent=on.length?'✓ Подключено: '+on.join(' и ')+'. Теперь нажмите «Хочу такой» и оставьте заявку':'';
+    if(j.max)mx.style.opacity='.6';if(j.tg)tg.style.opacity='.6';}).catch(function(){})}
+  check();document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});setInterval(function(){if(!document.hidden)check()},8000);
+  window.vitrinaDemoSend=function(lead){try{fetch(FN+'?route=demo-lead&t='+t,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({lead:lead})})}catch(e){}};
+})();
+</script>
+
 <div class="sample" style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 14px"><a href="../" style="color:inherit">← Все стили</a><span>Пример стиля «Зефир»</span><a href="https://docs.google.com/forms/d/e/1FAIpQLScrbSyOTIxTaPubibyCWc1UNadqmuEamqVZtVfhcCEVcUtZaA/viewform?usp=pp_url&entry.1281330303=%D0%97%D0%B5%D1%84%D0%B8%D1%80" target="_blank" rel="noopener" style="background:#fff;color:#3A2433;border-radius:999px;padding:6px 14px;text-decoration:none;font-weight:700">Хочу этот стиль</a></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -511,7 +534,7 @@ body.qz-lock{overflow:hidden}
     const lead = Object.assign({set: set ? set.name : '', price: set ? set.price : ''}, a);
     const consent = {pd: a.pd === '1', pd_text: PD_TEXT + ' (политика, ред. ' + POLICY_VER + ')', policy_url: POLICY_URL, remind: a.remind === '1', remind_text: REMIND_TEXT};
     delete lead.pd; delete lead.remind;
-    if (!/^https:\/\/functions\.yandexcloud\.net\//.test(LEAD_API)) { try { localStorage.setItem('vitrina_demo_lead', JSON.stringify(lead)); } catch (e) {} console.log('Заявка (пример, не отправлена): ' + JSON.stringify({site: SITE_CODE, lead, consent})); return true; }
+    if (!/^https:\/\/functions\.yandexcloud\.net\//.test(LEAD_API)) { try { localStorage.setItem('vitrina_demo_lead', JSON.stringify(lead)); } catch (e) {} if (typeof window.vitrinaDemoSend === 'function') window.vitrinaDemoSend(Object.assign({remind: consent.remind ? '1' : ''}, lead)); console.log('Заявка (пример, не отправлена): ' + JSON.stringify({site: SITE_CODE, lead, consent})); return true; }
     try {
       const r = await fetch(LEAD_API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({site: SITE_CODE, lead, consent})});
       const j = await r.json().catch(() => ({}));
