@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Демо: база клиентов — Студия «Демо»</title><style>
+:root{--ink:#3B2016;--soft:#6B4A3C;--acc:#B05C3B;--line:#EADBCD;--bg:#FBF6F1}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg)}
+.top{padding:18px 14px 6px;max-width:720px;margin:0 auto}h1{font-size:20px;margin:0}.sub{font-size:12px;color:var(--soft);margin:2px 0 12px}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+a.btn,button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 12px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.st{background:#F6E2EA;border-radius:12px;padding:8px 12px}
+.st small{display:block;font-size:12px;color:var(--soft)}.st b{font-size:20px;font-weight:600}
+input.s{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px}.chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:13px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.list{max-width:720px;margin:0 auto;padding:4px 14px 40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.nm{font-weight:600}
+.tag{font-size:12px;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.t0{background:#FCE9C7;color:#7A4B00}.t1{background:#E4EEFB;color:#1F4E8C}.t2{background:#E3F2E1;color:#2F6A2B}.t3{background:#EEE;color:#666}
+.meta{font-size:13px;color:var(--soft);margin-top:3px}.det{font-size:13px;margin-top:6px;display:none}.card.open .det{display:block}
+.det p{margin:2px 0}.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ed{display:grid;grid-template-columns:1fr 2fr;gap:6px;margin-top:8px}.ed input,.ed select,.ed textarea{font:inherit;font-size:13px;padding:7px 9px;border:1px solid var(--line);border-radius:10px;width:100%;background:#fff}
+.ed textarea{grid-column:1/-1;min-height:54px;resize:vertical}.ok{font-size:12px;color:#2F6A2B;margin-left:6px}
+.empty{text-align:center;color:var(--soft);padding:30px 0}</style></head><body>
+<div class="top"><div class="hd"><div><h1>Клиенты · Студия «Демо»</h1><p class="sub">Демо: так выглядит база мастера. Клиенты вымышленные — нажмите на карточку, поменяйте статус, впишите сумму.</p></div>
+<span class="btn" style="background:#F6E2EA;border-color:#F6E2EA">Демо</span></div>
+<div class="stats"><div class="st"><small>Новые заявки</small><b id="sNew">0</b></div><div class="st"><small>Выручка за месяц</small><b id="sSum">0 ₽</b></div></div>
+<input class="s" id="q" placeholder="Поиск: имя, телефон, повод…">
+<div class="chips" id="chips"></div></div><div class="list" id="list"></div>
+<script>
+var D=[{"id":"12-007-9a2c","at":"2026-12-02T19:04:22.398Z","l":{"set":"Нежное облако","price":"4500","occasion":"Новый год","date":"2026-12-30","time":"17:00","delivery":"Самовывоз","name":"Елена","phone":"+7 900 475-12-34","channel":"MAX"},"remind":true,"status":"Новая","note":"","amount":""},{"id":"12-006-d45d","at":"2026-12-02T19:04:22.379Z","l":{"set":"Набор с облачком","price":"7180","occasion":"Выписка","date":"2026-12-20","time":"12:00","delivery":"Доставка","address":"Роддом №2","name":"Анна","phone":"+7 900 549-12-34","channel":"MAX"},"remind":true,"status":"Новая","note":"","amount":""},{"id":"12-005-dcca","at":"2026-12-02T19:04:22.361Z","l":{"occasion":"Свадьба","date":"2026-12-19","time":"14:00","delivery":"Доставка","address":"ресторан «Сосны»","name":"Дарья","phone":"+7 900 509-12-34","channel":"MAX"},"remind":false,"status":"Отказ","note":"Выбрали другой декор","amount":""},{"id":"12-004-e2ee","at":"2026-12-02T19:04:22.344Z","l":{"set":"Гендер-пати","price":"8500","occasion":"Гендер-пати","date":"2026-12-10","time":"18:00","delivery":"Доставка","address":"пр. Мира, 5, кв. 40","name":"Ирина","phone":"+7 900 858-12-34","channel":"MAX"},"remind":true,"status":"Выполнена","note":"","amount":"8500"},{"id":"12-003-a26d","at":"2026-12-02T19:04:22.323Z","l":{"set":"Набор «Солнышко»","price":"9900","occasion":"День рождения","date":"2026-12-14","time":"11:00","delivery":"Самовывоз","name":"Ольга","phone":"+7 900 402-12-34","channel":"MAX"},"remind":true,"status":"В работе","note":"Предоплата 50%, цифра «5» золото","amount":"9900"},{"id":"12-002-7e37","at":"2026-12-02T19:04:22.286Z","l":{"set":"Набор Happy Birthday","price":"6200","occasion":"День рождения","date":"2025-12-28","time":"15:00","delivery":"Самовывоз","name":"Светлана","phone":"+7 900 447-12-34","channel":"MAX"},"remind":true,"status":"Выполнена","note":"Добавили цифру «30»","amount":"6800"},{"id":"12-001-4f53","at":"2026-12-02T19:04:22.256Z","l":{"set":"Набор «Мишка на Луне»","price":"12490","occasion":"Выписка","date":"2025-12-20","time":"12:00","delivery":"Доставка","address":"ул. Ленина, 12","name":"Марина","phone":"+7 900 753-12-34","channel":"MAX"},"remind":true,"status":"Выполнена","note":"Постоянный клиент","amount":"12490"}],ST=["Новая","В работе","Выполнена","Отказ"],F='Все',URL0="?route=base&site=demo&key=demo-demo-demo-1";
+var FL=['Все','Новая','В работе','Выполнена','Отказ','Праздник скоро'];
+function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function dd(v){return /^\d{4}-\d{2}-\d{2}$/.test(v||'')?v.split('-').reverse().join('.'):(v||'')}
+function rub(n){return (Number(n)||0).toLocaleString('ru-RU')+' ₽'}
+function soon(i){if(i.status!=='Выполнена'||!/^\d{4}-\d{2}-\d{2}$/.test(i.l.date||''))return false;var t=new Date();t.setHours(0,0,0,0);
+ var p=i.l.date.split('-'),orig=new Date(+p[0],+p[1]-1,+p[2]);if((t-orig)/864e5<60)return false;
+ var nx=new Date(t.getFullYear(),+p[1]-1,+p[2]);if(nx<t)nx.setFullYear(t.getFullYear()+1);return (nx-t)/864e5<=45}
+function stats(){var n=0,s=0,t=new Date(),ym=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0');
+ D.forEach(function(i){if(i.status==='Новая')n++;if(i.status==='Выполнена'&&String(i.at).slice(0,7)===ym)s+=Number(i.amount)||0});
+ document.getElementById('sNew').textContent=n;document.getElementById('sSum').textContent=rub(s)}
+function chips(){document.getElementById('chips').innerHTML=FL.map(function(f){return '<button class="chip'+(f===F?' on':'')+'" data-f="'+f+'">'+f+'</button>'}).join('')}
+function draw(){var q=document.getElementById('q').value.toLowerCase();
+ var L=D.filter(function(i){if(F==='Праздник скоро'){if(!soon(i))return false}else if(F!=='Все'&&i.status!==F)return false;
+  return !q||JSON.stringify(i).toLowerCase().indexOf(q)>=0});
+ document.getElementById('list').innerHTML=L.length?L.map(card).join(''):'<p class="empty">Здесь пока пусто</p>'}
+function card(i){var l=i.l,k=ST.indexOf(i.status),tel=String(l.phone||'').replace(/[^\d+]/g,'');
+ var when=[dd(l.date),l.time].filter(Boolean).join(' · '),what=[l.set,l.price?l.price+' ₽':'',l.delivery].filter(Boolean).join(' · ');
+ return '<div class="card'+(OPEN[i.id]?' open':'')+'" id="c'+i.id+'"><div class="row" onclick="tg(\''+i.id+'\')"><span class="nm">'+e(l.name)+(l.occasion?' · '+e(l.occasion):'')+'</span>'+
+ '<span class="tag t'+k+'">'+e(i.status)+'</span></div><div class="meta" onclick="tg(\''+i.id+'\')">'+e(when||'дата не указана')+(what?' · '+e(what):'')+(i.amount?' · <b>'+rub(i.amount)+'</b>':'')+'</div>'+
+ (i.note?'<div class="meta">📝 '+e(i.note)+'</div>':'')+
+ '<div class="det"><p>№ '+e(i.id)+' · получена '+e(new Date(i.at).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'}))+'</p>'+
+ '<p>📞 '+e(l.phone)+(l.channel?' · '+e(l.channel):'')+'</p>'+(l.address?'<p>📍 '+e(l.address)+'</p>':'')+(l.extra?'<p>➕ '+e(l.extra)+'</p>':'')+
+ (l.budget?'<p>💰 бюджет: '+e(l.budget)+'</p>':'')+(l.wish?'<p>💬 '+e(l.wish)+'</p>':'')+(i.remind?'<p>🔔 согласие на напоминание через год</p>':'')+
+ '<div class="acts">'+(tel?'<a class="btn" href="tel:'+e(tel)+'">Позвонить</a>':'')+'</div>'+
+ '<div class="ed"><select id="s'+i.id+'">'+ST.map(function(s){return '<option'+(s===i.status?' selected':'')+'>'+s+'</option>'}).join('')+'</select>'+
+ '<input id="a'+i.id+'" inputmode="numeric" placeholder="Сумма заказа, ₽" value="'+e(i.amount)+'">'+
+ '<textarea id="n'+i.id+'" placeholder="Заметка: предоплата, детали">'+e(i.note)+'</textarea></div>'+
+ '<div class="acts"><button onclick="sv(\''+i.id+'\')">Сохранить</button><span class="ok" id="o'+i.id+'"></span></div></div></div>'}
+var OPEN={};function tg(id){OPEN[id]=!OPEN[id];document.getElementById('c'+id).classList.toggle('open',!!OPEN[id])}
+function sv(id){var i=D.filter(function(x){return x.id===id})[0];
+ i.status=document.getElementById('s'+id).value;i.amount=String(document.getElementById('a'+id).value).replace(/[^\d]/g,'');i.note=document.getElementById('n'+id).value;
+ OPEN[id]=true;stats();draw();var o=document.getElementById('o'+id);if(o)o.textContent='Сохранено ✓'}
+try{var NL=JSON.parse(localStorage.getItem('vitrina_demo_lead')||'null');if(NL&&NL.name){D.unshift({id:'00-001-demo',at:new Date().toISOString(),l:NL,remind:NL.remind==='1',status:'Новая',note:'',amount:''});OPEN['00-001-demo']=true}}catch(e){}
+document.getElementById('chips').onclick=function(ev){var f=ev.target.getAttribute('data-f');if(f){F=f;chips();draw()}};
+document.getElementById('q').oninput=draw;chips();stats();draw();
+</script></body></html>

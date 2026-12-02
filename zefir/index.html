@@ -495,7 +495,8 @@ body.qz-lock{overflow:hidden}
       row('Набор', [l.set, l.price].filter(Boolean).join(' — ')) + row('Дополнительно', l.extra) + row('Повод', l.occasion) +
       row('Бюджет', l.budget) + row('Дата', [d, l.time].filter(Boolean).join(', ')) + row('Получение', [l.delivery, l.address].filter(Boolean).join(' — ')) +
       row('Пожелания', l.wish) + '<br>' + row('Имя', l.name) + row('Телефон', l.phone) + row('Связаться', l.channel) +
-      row('Напомнить через год', l.remind === '1' ? 'да ✅' : '') + '</div>';
+      row('Напомнить через год', l.remind === '1' ? 'да ✅' : '') +
+      '<a href="/crm/" target="_blank" rel="noopener" style="display:inline-block;margin-top:12px;font-weight:600">📒 Открыть базу клиентов мастера →</a></div>';
   }
   function done(ok){
     $('qzBar').style.width = '100%'; $('qzHead').textContent = ''; $('qzNav').style.display = 'none'; err.textContent = '';
@@ -510,7 +511,7 @@ body.qz-lock{overflow:hidden}
     const lead = Object.assign({set: set ? set.name : '', price: set ? set.price : ''}, a);
     const consent = {pd: a.pd === '1', pd_text: PD_TEXT + ' (политика, ред. ' + POLICY_VER + ')', policy_url: POLICY_URL, remind: a.remind === '1', remind_text: REMIND_TEXT};
     delete lead.pd; delete lead.remind;
-    if (!/^https:\/\/functions\.yandexcloud\.net\//.test(LEAD_API)) { console.log('Заявка (пример, не отправлена): ' + JSON.stringify({site: SITE_CODE, lead, consent})); return true; }
+    if (!/^https:\/\/functions\.yandexcloud\.net\//.test(LEAD_API)) { try { localStorage.setItem('vitrina_demo_lead', JSON.stringify(lead)); } catch (e) {} console.log('Заявка (пример, не отправлена): ' + JSON.stringify({site: SITE_CODE, lead, consent})); return true; }
     try {
       const r = await fetch(LEAD_API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({site: SITE_CODE, lead, consent})});
       const j = await r.json().catch(() => ({}));
