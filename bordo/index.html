@@ -165,26 +165,34 @@ body.qz-lock{overflow:hidden}
 </style>
 </head>
 <body>
-<div id="vdemo" style="font:14px/1.4 system-ui,-apple-system,sans-serif;background:#3B2016;color:#FBF6F1;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;text-align:center;position:relative;z-index:50">
-<span>Вы мастер? Подключите уведомления и получите заявку как мастер:</span>
-<a id="vdMax" target="_blank" rel="noopener" style="background:#FBF6F1;color:#3B2016;border-radius:999px;padding:5px 14px;text-decoration:none;font-weight:600">MAX</a>
-<a id="vdTg" target="_blank" rel="noopener" style="background:#FBF6F1;color:#3B2016;border-radius:999px;padding:5px 14px;text-decoration:none;font-weight:600">Telegram</a>
-<span id="vdSt" style="opacity:.85"></span>
+<div id="vdemo" style="font:15px/1.4 system-ui,-apple-system,sans-serif;background:#3B2016;color:#FBF6F1;padding:12px 14px;text-align:center;position:relative;z-index:50">
+<div id="vdTxt" style="margin-bottom:8px"></div>
+<div id="vdBtns" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+<a id="vdMax" target="_blank" rel="noopener" style="background:#FBF6F1;color:#3B2016;border-radius:999px;padding:6px 16px;text-decoration:none;font-weight:600">MAX</a>
+<a id="vdTg" target="_blank" rel="noopener" style="background:#FBF6F1;color:#3B2016;border-radius:999px;padding:6px 16px;text-decoration:none;font-weight:600">Telegram</a>
+</div>
 </div>
 <script>
 (function(){
   var FN='https://functions.yandexcloud.net/d4egola8a62j40ob4mvl', MAXBOT='se14687170_1_bot', TGBOT='vitrina_zayavki_bot';
   var t; try{t=localStorage.getItem('vitrina_demo_token')}catch(e){}
   if(!t){t=(Date.now().toString(36)+Math.random().toString(36).slice(2,10)).slice(0,16);try{localStorage.setItem('vitrina_demo_token',t)}catch(e){}}
-  var mx=document.getElementById('vdMax'),tg=document.getElementById('vdTg'),st=document.getElementById('vdSt');
-  mx.href='https://max.ru/'+MAXBOT+'?start=d_'+t;
-  if(TGBOT)tg.href='https://t.me/'+TGBOT+'?start=d_'+t;else tg.style.display='none';
-  function check(){fetch(FN+'?route=demo-status&t='+t).then(function(r){return r.json()}).then(function(j){
-    var on=[];if(j.max)on.push('MAX');if(j.tg)on.push('Telegram');
-    st.textContent=on.length?'✓ Подключено: '+on.join(' и ')+'. Теперь нажмите «Хочу такой» и оставьте заявку':'';
-    if(j.max)mx.style.opacity='.6';if(j.tg)tg.style.opacity='.6';}).catch(function(){})}
-  check();document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});setInterval(function(){if(!document.hidden)check()},8000);
-  window.vitrinaDemoSend=function(lead){try{fetch(FN+'?route=demo-lead&t='+t,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({lead:lead})})}catch(e){}};
+  var mx=document.getElementById('vdMax'),tg=document.getElementById('vdTg'),tx=document.getElementById('vdTxt'),bt=document.getElementById('vdBtns');
+  mx.href='https://max.ru/'+MAXBOT+'?start=d_'+t; tg.href='https://t.me/'+TGBOT+'?start=d_'+t;
+  var st={max:false,tg:false},sent=false;try{sent=localStorage.getItem('vitrina_demo_sent')==='1'}catch(e){}
+  function B(s){return '<b style="color:#F6E2EA">'+s+'</b> · '}
+  function render(){
+    mx.textContent=st.max?'MAX ✓':'Подключить MAX'; tg.textContent=st.tg?'Telegram ✓':'Подключить Telegram';
+    mx.style.opacity=st.max?'.6':'1'; tg.style.opacity=st.tg?'.6':'1';
+    if(sent&&(st.max||st.tg)){tx.innerHTML=B('Шаг 3 из 3')+'✓ Заявка отправлена! Откройте '+(st.max?'MAX':'')+(st.max&&st.tg?' и ':'')+(st.tg?'Telegram':'')+' — там ваша заявка, как у мастера.'+(st.max?' В MAX нажмите «📒 Все клиенты».':'');bt.style.display='none';return}
+    bt.style.display='flex';
+    if(st.max||st.tg){tx.innerHTML=B('Шаг 2 из 3')+'✓ Уведомления подключены. Теперь выберите любой набор ниже, нажмите «Хочу такой» и оформите заказ как клиент.';return}
+    tx.innerHTML=B('Вы мастер? Шаг 1 из 3')+'Подключите уведомления — и получите заявку с этого сайта так, как её получает мастер:';
+  }
+  function check(){fetch(FN+'?route=demo-status&t='+t).then(function(r){return r.json()}).then(function(j){st.max=!!j.max;st.tg=!!j.tg;render()}).catch(function(){})}
+  render();check();document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});setInterval(function(){if(!document.hidden)check()},8000);
+  window.vitrinaDemoSend=function(lead){try{fetch(FN+'?route=demo-lead&t='+t,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({lead:lead})})}catch(e){}
+    sent=true;try{localStorage.setItem('vitrina_demo_sent','1')}catch(e){}render();try{document.getElementById('vdemo').scrollIntoView({behavior:'smooth'})}catch(e){}};
 })();
 </script>
 
