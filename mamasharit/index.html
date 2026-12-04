@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>МамаШарит — воздушные шары в Северске и Томске</title>
 <meta name="description" content="Шары и композиции с доставкой по Северску и Томску. Каталог с ценами и заявка за минуту.">
-<meta name="theme-color" content="#E9DBFB">
+<meta name="theme-color" content="#FFD5FB">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
@@ -13,12 +13,12 @@
 /* VOICE: весело, мягко, по-детски ярко — как упаковка зефира с волнами
    IDEA: облака, волны и наклейки-звёзды; всё мигает и крутится, как стикеры
    PICTURE: фото в розовой волнистой рамке, фото каталога с волнистыми краями
-   COLOUR and TYPE: лаванда #D4B5F6 (фон светлее #E9DBFB), крем #F4E7D6, светло-розовый #F7C7E8, розовый #E25A9C, оранжевый #EB6B2F;
+   COLOUR and TYPE: лаванда #D4B5F6 (фон светлее #E9DBFB), крем #F4E7D6, светло-розовый #C0D6FF, розовый #E25A9C, оранжевый #EB6B2F;
      MADE GoodTime Grotesk — заголовки, Sansterdam Script — рукописное, Manrope — текст
    LAYOUT: логотип и заголовок → фото в рамке → облака-разделы → «почему мы» с бегущей лентой → каталог → как заказать → вопросы-облака → контакты */
 @font-face{font-family:'GoodTime';src:url('fonts/goodtime.woff') format('woff');font-display:swap}
 @font-face{font-family:'Sansterdam';src:url('fonts/sansterdam.woff') format('woff');font-display:swap}
-:root{--bg:#E9DBFB;--lav:#D4B5F6;--cream:#F4E7D6;--milk:#FFF7EC;--lpink:#F7C7E8;--pink:#E25A9C;--orange:#EB6B2F}
+:root{--bg:#FFD5FB;--lav:#C0D6FF;--cream:#FCF4F0;--milk:#FCF4F0;--lpink:#C0D6FF;--pink:#F86C2F;--orange:#6D0101}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--orange);font:500 clamp(17px,2.3vw,21px)/1.55 'Manrope',system-ui,sans-serif;overflow-x:clip}
@@ -203,6 +203,7 @@ body.qz-lock{overflow:hidden}
 .qz-check a{color:inherit;text-decoration:underline}
 @media(max-width:600px){.qz{padding:0;align-items:stretch}.qz-box{max-height:none;height:100svh;border:0;border-radius:0}}
 .qz{--qz-bg:var(--milk);--qz-fg:#6A3B86;--qz-line:var(--lav);--qz-soft:rgba(212,181,246,.22);--qz-accent:var(--pink);--qz-on-accent:#fff;--qz-font:'Manrope',system-ui,sans-serif;--qz-hand:'Sansterdam',cursive;--qz-r:18px;--qz-r-btn:999px;--qz-r-box:28px}
+.hero h1{color:#6D0101!important;text-shadow:none!important}.hero h1 em{color:#F86C2F!important}.ico .spk{fill:currentColor;stroke:none}.frame .bgw path{fill:url(#stp)!important}.howto{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='400'><rect width='120' height='400' fill='%23C0D6FF'/><path d='M20 0 C34 60 8 140 24 200 S10 330 22 400 L62 400 C50 330 70 270 58 200 S74 60 60 0Z' fill='%23FCF4F0'/></svg>") repeat!important}.howto>svg{display:none}.rib path{stroke:#C0D6FF}
 </style>
 </head>
 <body>
@@ -211,23 +212,23 @@ body.qz-lock{overflow:hidden}
 
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
+  <defs><pattern id="stp" width="44" height="40" patternUnits="userSpaceOnUse"><rect width="44" height="40" fill="#C0D6FF"/><path d="M8 0 C14 10 4 30 10 40 L26 40 C20 30 30 10 24 0Z" fill="#FCF4F0"/></pattern>
     <clipPath id="wavy" clipPathUnits="objectBoundingBox"><path d="M0.0 0.0 L0.0 0.0 L0.1 0.0 L0.1 0.0 L0.1 0.0 L0.1 0.0 L0.1 0.0 L0.1 0.0 L0.1 0.0 L0.2 0.0 L0.2 0.0 L0.2 0.0 L0.2 0.0 L0.2 0.0 L0.2 0.0 L0.3 0.0 L0.3 0.0 L0.3 0.0 L0.3 0.0 L0.3 0.0 L0.3 0.0 L0.4 0.0 L0.4 0.0 L0.4 0.0 L0.4 0.0 L0.4 0.0 L0.4 0.0 L0.5 0.0 L0.5 0.0 L0.5 0.0 L0.5 0.0 L0.5 0.0 L0.5 0.0 L0.5 0.0 L0.6 0.0 L0.6 0.0 L0.6 0.0 L0.6 0.0 L0.6 0.0 L0.6 0.0 L0.7 0.0 L0.7 0.0 L0.7 0.0 L0.7 0.0 L0.7 0.0 L0.7 0.0 L0.8 0.0 L0.8 0.0 L0.8 0.0 L0.8 0.0 L0.8 0.0 L0.8 0.0 L0.9 0.0 L0.9 0.0 L0.9 0.0 L0.9 0.0 L0.9 0.0 L0.9 0.0 L0.9 0.0 L1.0 0.0 L1.0 0.0 L1.0 0.0 L1.0 0.1 L1.0 0.1 L1.0 0.1 L1.0 0.1 L1.0 0.1 L1.0 0.1 L1.0 0.1 L1.0 0.2 L1.0 0.2 L1.0 0.2 L1.0 0.2 L1.0 0.2 L1.0 0.2 L1.0 0.3 L1.0 0.3 L1.0 0.3 L1.0 0.3 L1.0 0.3 L1.0 0.3 L1.0 0.4 L1.0 0.4 L1.0 0.4 L1.0 0.4 L1.0 0.4 L1.0 0.4 L1.0 0.5 L1.0 0.5 L1.0 0.5 L1.0 0.5 L1.0 0.5 L1.0 0.5 L1.0 0.5 L1.0 0.6 L1.0 0.6 L1.0 0.6 L1.0 0.6 L1.0 0.6 L1.0 0.6 L1.0 0.7 L1.0 0.7 L1.0 0.7 L1.0 0.7 L1.0 0.7 L1.0 0.7 L1.0 0.8 L1.0 0.8 L1.0 0.8 L1.0 0.8 L1.0 0.8 L1.0 0.8 L1.0 0.9 L1.0 0.9 L1.0 0.9 L1.0 0.9 L1.0 0.9 L1.0 0.9 L1.0 0.9 L1.0 1.0 L1.0 1.0 L1.0 1.0 L0.9 1.0 L0.9 1.0 L0.9 1.0 L0.9 1.0 L0.9 1.0 L0.9 1.0 L0.9 1.0 L0.8 1.0 L0.8 1.0 L0.8 1.0 L0.8 1.0 L0.8 1.0 L0.8 1.0 L0.7 1.0 L0.7 1.0 L0.7 1.0 L0.7 1.0 L0.7 1.0 L0.7 1.0 L0.6 1.0 L0.6 1.0 L0.6 1.0 L0.6 1.0 L0.6 1.0 L0.6 1.0 L0.5 1.0 L0.5 1.0 L0.5 1.0 L0.5 1.0 L0.5 1.0 L0.5 1.0 L0.5 1.0 L0.4 1.0 L0.4 1.0 L0.4 1.0 L0.4 1.0 L0.4 1.0 L0.4 1.0 L0.3 1.0 L0.3 1.0 L0.3 1.0 L0.3 1.0 L0.3 1.0 L0.3 1.0 L0.2 1.0 L0.2 1.0 L0.2 1.0 L0.2 1.0 L0.2 1.0 L0.2 1.0 L0.1 1.0 L0.1 1.0 L0.1 1.0 L0.1 1.0 L0.1 1.0 L0.1 1.0 L0.1 1.0 L0.0 1.0 L0.0 1.0 L0.0 1.0 L0.0 0.9 L0.0 0.9 L0.0 0.9 L0.0 0.9 L0.0 0.9 L0.0 0.9 L0.0 0.9 L0.0 0.8 L0.0 0.8 L0.0 0.8 L0.0 0.8 L0.0 0.8 L0.0 0.8 L0.0 0.7 L0.0 0.7 L0.0 0.7 L0.0 0.7 L0.0 0.7 L0.0 0.7 L0.0 0.6 L0.0 0.6 L0.0 0.6 L0.0 0.6 L0.0 0.6 L0.0 0.6 L0.0 0.5 L0.0 0.5 L0.0 0.5 L0.0 0.5 L0.0 0.5 L0.0 0.5 L0.0 0.5 L0.0 0.4 L0.0 0.4 L0.0 0.4 L0.0 0.4 L0.0 0.4 L0.0 0.4 L0.0 0.3 L0.0 0.3 L0.0 0.3 L0.0 0.3 L0.0 0.3 L0.0 0.3 L0.0 0.2 L0.0 0.2 L0.0 0.2 L0.0 0.2 L0.0 0.2 L0.0 0.2 L0.0 0.1 L0.0 0.1 L0.0 0.1 L0.0 0.1 L0.0 0.1 L0.0 0.1 L0.0 0.1 L0.0 0.0Z"/></clipPath>
     <symbol id="cl" viewBox="0 0 400 170" preserveAspectRatio="none"><path d="M20.0 76.5 Q4.5 52.0 48.0 37.4 Q48.7 16.6 104.0 20.4 Q115.5 -4.8 168.0 13.6 Q197.1 -11.2 228.0 23.8 Q277.4 -5.8 288.0 10.2 Q342.0 3.9 344.0 27.2 Q391.1 38.9 380.0 64.6 Q411.9 85.0 384.0 105.4 Q397.1 132.9 352.0 146.2 Q346.2 165.8 288.0 156.4 Q275.3 174.2 224.0 146.2 Q194.2 182.9 168.0 159.8 Q115.8 176.7 104.0 149.6 Q48.9 155.4 48.0 136.0 Q2.7 124.9 16.0 102.0 Q-11.9 89.9 20.0 76.5Z"/></symbol>
-    <symbol id="ast" viewBox="0 0 100 100"><g class="ast"><line x1="4.7" y1="42.0" x2="95.3" y2="58.0"/><line x1="27.1" y1="17.2" x2="72.9" y2="82.8"/><line x1="57.6" y1="6.7" x2="42.4" y2="93.3"/><line x1="81.1" y1="28.2" x2="18.9" y2="71.8"/></g></symbol>
-    <symbol id="ast2" viewBox="0 0 100 100"><g class="ast"><line x1="13.7" y1="33.1" x2="86.3" y2="66.9"/><line x1="34.3" y1="6.8" x2="65.7" y2="93.2"/><line x1="65.2" y1="17.4" x2="34.8" y2="82.6"/><line x1="91.3" y1="35.0" x2="8.7" y2="65.0"/></g></symbol>
-    <symbol id="ast3" viewBox="0 0 100 100"><g class="ast"><line x1="6.2" y1="53.8" x2="93.8" y2="46.2"/><line x1="22.4" y1="26.9" x2="77.6" y2="73.1"/><line x1="46.0" y1="4.2" x2="54.0" y2="95.8"/><line x1="75.7" y1="19.4" x2="24.3" y2="80.6"/></g></symbol>
+    <symbol id="ast" viewBox="0 0 100 100"><path class="spk" fill="currentColor" d="M50 0 C53 36 64 47 100 50 C64 53 53 64 50 100 C47 64 36 53 0 50 C36 47 47 36 50 0Z"/></symbol>
+    <symbol id="ast2" viewBox="0 0 100 100"><path class="spk" fill="currentColor" d="M50 0 C53 36 64 47 100 50 C64 53 53 64 50 100 C47 64 36 53 0 50 C36 47 47 36 50 0Z"/></symbol>
+    <symbol id="ast3" viewBox="0 0 100 100"><path class="spk" fill="currentColor" d="M50 0 C53 36 64 47 100 50 C64 53 53 64 50 100 C47 64 36 53 0 50 C36 47 47 36 50 0Z"/></symbol>
   </defs>
 </svg>
 
 <section class="wrap hero">
   <a class="logo msh-logo" href="#" aria-label="МамаШарит — воздушные шары"><img src="assets/logo.png" alt="МамаШарит — аэростудия"></a>
-  <svg class="ico blink" style="right:6%;top:30px;width:clamp(70px,11vw,120px);animation-delay:-.4s;stroke:var(--orange)" viewBox="0 0 100 100" aria-hidden="true"><use href="#ast"/></svg>
-  <svg class="ico blink" style="right:15%;top:clamp(120px,19vw,190px);width:clamp(48px,7vw,80px);animation-delay:-.9s;stroke:var(--orange)" viewBox="0 0 100 100" aria-hidden="true"><use href="#ast2"/></svg>
-  <svg class="ico blink" style="right:3%;top:clamp(130px,20vw,200px);width:clamp(56px,8vw,90px);stroke:var(--orange)" viewBox="0 0 100 100" aria-hidden="true"><use href="#ast3"/></svg>
+  <svg class="ico blink" style="right:6%;top:30px;width:clamp(70px,11vw,120px);animation-delay:-.4s;color:var(--orange)" viewBox="0 0 100 100" aria-hidden="true"><use href="#ast"/></svg>
+  <svg class="ico blink" style="right:15%;top:clamp(120px,19vw,190px);width:clamp(48px,7vw,80px);animation-delay:-.9s;color:var(--orange)" viewBox="0 0 100 100" aria-hidden="true"><use href="#ast2"/></svg>
+  <svg class="ico blink" style="right:3%;top:clamp(130px,20vw,200px);width:clamp(56px,8vw,90px);color:var(--orange)" viewBox="0 0 100 100" aria-hidden="true"><use href="#ast3"/></svg>
   <h1 class="gt">Шары и композиции <em>с доставкой</em> по Северску и Томску</h1>
   <p class="lead">Мама Шарит — Оля.<br>Моя задача — сделать ваше мероприятие уникальным, чтобы каждый шарик был именно про вас. Давайте творить магию вместе ✨</p>
-  <svg class="ico blink" style="left:2%;bottom:clamp(70px,12vw,120px);width:clamp(60px,9vw,96px);stroke:var(--lpink);animation-delay:-.6s" viewBox="0 0 100 100" aria-hidden="true"><use href="#ast2"/></svg>
+  <svg class="ico blink" style="left:2%;bottom:clamp(70px,12vw,120px);width:clamp(60px,9vw,96px);color:var(--lpink);animation-delay:-.6s" viewBox="0 0 100 100" aria-hidden="true"><use href="#ast2"/></svg>
   <div class="actions">
     <a class="btn fill" href="#catalog">Смотреть каталог</a>
     <a class="btn" href="#zayavka" data-quiz>Оставить заявку</a>
@@ -257,7 +258,7 @@ body.qz-lock{overflow:hidden}
 
 <section class="why">
   <svg class="rib" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
-    <path id="r1" d="M-60 90 C 120 -10, 220 210, 400 150 S 640 20, 820 90 S 1080 200, 1260 60" fill="none" stroke="#F7C7E8" stroke-width="70" stroke-linecap="round"/>
+    <path id="r1" d="M-60 90 C 120 -10, 220 210, 400 150 S 640 20, 820 90 S 1080 200, 1260 60" fill="none" stroke="#C0D6FF" stroke-width="70" stroke-linecap="round"/>
     <text dy="12"><textPath href="#r1">бережно соберём ваш праздник ✦ бережно соберём ваш праздник ✦ бережно соберём ваш праздник ✦ бережно соберём ваш праздник ✦<animate attributeName="startOffset" from="0" to="-700" dur="16s" repeatCount="indefinite"/></textPath></text>
   </svg>
   <div class="wcard">
@@ -269,7 +270,7 @@ body.qz-lock{overflow:hidden}
     <p>Удобная заявка прямо на сайте, доставка точно ко времени</p>
   </div>
   <svg class="rib" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
-    <path id="r2" d="M-60 160 C 160 40, 300 220, 520 130 S 820 0, 960 120 S 1160 210, 1260 120" fill="none" stroke="#F7C7E8" stroke-width="70" stroke-linecap="round"/>
+    <path id="r2" d="M-60 160 C 160 40, 300 220, 520 130 S 820 0, 960 120 S 1160 210, 1260 120" fill="none" stroke="#C0D6FF" stroke-width="70" stroke-linecap="round"/>
     <text dy="12"><textPath href="#r2">бережно соберём ваш праздник ✦ бережно соберём ваш праздник ✦ бережно соберём ваш праздник ✦ бережно соберём ваш праздник ✦<animate attributeName="startOffset" from="-700" to="0" dur="18s" repeatCount="indefinite"/></textPath></text>
   </svg>
 </section>
@@ -289,8 +290,8 @@ body.qz-lock{overflow:hidden}
       <path d="M-40 140 C 60 60, 160 40, 200 140 S 90 330, 140 430 S 330 500, 460 420" stroke="#EB6B2F" stroke-width="150"/>
       <path d="M-40 140 C 60 60, 160 40, 200 140 S 90 330, 140 430 S 330 500, 460 420" stroke="#F5A03A" stroke-width="100"/>
       <path d="M-40 140 C 60 60, 160 40, 200 140 S 90 330, 140 430 S 330 500, 460 420" stroke="#F9D9B8" stroke-width="55"/>
-      <path d="M-40 30 C 120 -20, 300 10, 260 140 S 120 360, 250 400 S 400 330, 460 300" stroke="#F4B6D2" stroke-width="80"/>
-      <path d="M-40 30 C 120 -20, 300 10, 260 140 S 120 360, 250 400 S 400 330, 460 300" stroke="#F8DDE9" stroke-width="40"/>
+      <path d="M-40 30 C 120 -20, 300 10, 260 140 S 120 360, 250 400 S 400 330, 460 300" stroke="#C0D6FF" stroke-width="80"/>
+      <path d="M-40 30 C 120 -20, 300 10, 260 140 S 120 360, 250 400 S 400 330, 460 300" stroke="#C0D6FF" stroke-width="40"/>
     </g>
   </svg>
   <div class="wrap">
@@ -312,15 +313,15 @@ body.qz-lock{overflow:hidden}
 
 <section class="wrap faq" id="faq">
   <h2 class="gt">Частые вопросы</h2>
-  <svg class="ico blink" style="right:4%;top:clamp(90px,14vw,150px);width:clamp(50px,7vw,80px);stroke:#F7A8DF" viewBox="0 0 100 100" aria-hidden="true"><use href="#ast"/></svg>
+  <svg class="ico blink" style="right:4%;top:clamp(90px,14vw,150px);width:clamp(50px,7vw,80px);color:#C0D6FF" viewBox="0 0 100 100" aria-hidden="true"><use href="#ast"/></svg>
   <div class="qa">
     <details><summary>сколько держатся шары?</summary><p>От недели.</p></details>
     <details><summary>можно по моему фото?</summary><p>Да, пришлите пример в заявке — соберём похожий.</p></details>
     <details><summary>берёте срочные заказы?</summary><p>Заказы в день обращения не берём — лучше оформить за 2–3 дня.</p></details>
     <details><summary>перенос и предоплата</summary><p>Дату можно перенести, предоплату — вернуть. Напишите мне заранее.</p></details>
   </div>
-  <svg class="ico blink" style="left:3%;bottom:0;width:clamp(60px,9vw,100px);stroke:#F7A8DF;animation-delay:-.7s" viewBox="0 0 100 100" aria-hidden="true"><use href="#ast3"/></svg>
-  <svg class="ico blink" style="left:14%;bottom:-30px;width:clamp(44px,6vw,70px);stroke:#F7A8DF;animation-delay:-.2s" viewBox="0 0 100 100" aria-hidden="true"><use href="#ast2"/></svg>
+  <svg class="ico blink" style="left:3%;bottom:0;width:clamp(60px,9vw,100px);color:#C0D6FF;animation-delay:-.7s" viewBox="0 0 100 100" aria-hidden="true"><use href="#ast3"/></svg>
+  <svg class="ico blink" style="left:14%;bottom:-30px;width:clamp(44px,6vw,70px);color:#C0D6FF;animation-delay:-.2s" viewBox="0 0 100 100" aria-hidden="true"><use href="#ast2"/></svg>
 </section>
 
 <section class="contacts" id="contacts">
