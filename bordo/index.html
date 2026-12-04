@@ -175,6 +175,8 @@ body.qz-lock{overflow:hidden}
 <script>
 (function(){
   var FN='https://functions.yandexcloud.net/d4egola8a62j40ob4mvl', MAXBOT='se14687170_1_bot', TGBOT='vitrina_zayavki_bot';
+  var RELAY=''; /* ссылка /exec бота заявок: толкнуть его сразу, без ожидания минуты */
+  function ping(){if(RELAY)try{fetch(RELAY+'?go=1',{mode:'no-cors'}).catch(function(){})}catch(e){}}
   var t; try{t=localStorage.getItem('vitrina_demo_token')}catch(e){}
   if(!t){t=(Date.now().toString(36)+Math.random().toString(36).slice(2,10)).slice(0,16);try{localStorage.setItem('vitrina_demo_token',t)}catch(e){}}
   var mx=document.getElementById('vdMax'),tg=document.getElementById('vdTg'),tx=document.getElementById('vdTxt'),bt=document.getElementById('vdBtns');
@@ -190,8 +192,8 @@ body.qz-lock{overflow:hidden}
     tx.innerHTML=B('Вы мастер? Шаг 1 из 3')+'Подключите уведомления — и получите заявку с этого сайта так, как её получает мастер:';
   }
   function check(){fetch(FN+'?route=demo-status&t='+t).then(function(r){return r.json()}).then(function(j){st.max=!!j.max;st.tg=!!j.tg;render()}).catch(function(){})}
-  render();check();document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});setInterval(function(){if(!document.hidden)check()},8000);
-  window.vitrinaDemoSend=function(lead){try{fetch(FN+'?route=demo-lead&t='+t,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({lead:lead})})}catch(e){}
+  render();check();document.addEventListener('visibilitychange',function(){if(!document.hidden){ping();check();setTimeout(check,4000)}});setInterval(function(){if(!document.hidden)check()},8000);
+  window.vitrinaDemoSend=function(lead){try{fetch(FN+'?route=demo-lead&t='+t,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({lead:lead})}).then(ping,ping)}catch(e){}
     sent=true;try{localStorage.setItem('vitrina_demo_sent','1')}catch(e){}render();try{document.getElementById('vdemo').scrollIntoView({behavior:'smooth'})}catch(e){}};
 })();
 </script>

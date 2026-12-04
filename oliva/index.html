@@ -69,7 +69,7 @@ img{display:block;max-width:100%}
 .card:hover .ph img{transform:scale(1.03)}
 .card h3{margin:12px 0 0;font-weight:400;font-size:clamp(17px,2.4vw,22px);line-height:1.25;align-self:start;text-wrap:balance}
 .card .price{margin:4px 0 0;font-size:clamp(17px,2.4vw,22px);white-space:nowrap;align-self:start}
-.want{display:inline-block;margin-top:8px;font-family:'Pushkin',cursive;font-size:clamp(26px,3.6vw,36px);text-decoration:none;border-bottom:1.5px solid var(--pink);line-height:1.1;padding:0 4px;align-self:start}
+.want{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;min-height:50px;padding:0 18px;background:var(--pink);color:var(--olive);font:400 clamp(15px,2vw,18px)/1.1 'Radcliffe','Digits',Georgia,serif;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;text-decoration:none;border-radius:999px;align-self:stretch;box-shadow:0 6px 18px rgba(30,32,22,.25);transition:transform .15s,background .2s}.want:active{transform:scale(.97)}.feat .want{align-self:start;justify-self:start;padding:0 30px}
 @supports not (grid-template-rows:subgrid){.card{display:flex;flex-direction:column;align-items:center}.card h3{min-height:2.5em}}
 .terms{text-align:center;margin:40px 0 0;font-size:16px;opacity:.9}
 
@@ -191,6 +191,8 @@ body.qz-lock{overflow:hidden}
 <script>
 (function(){
   var FN='https://functions.yandexcloud.net/d4egola8a62j40ob4mvl', MAXBOT='se14687170_1_bot', TGBOT='vitrina_zayavki_bot';
+  var RELAY=''; /* ссылка /exec бота заявок: толкнуть его сразу, без ожидания минуты */
+  function ping(){if(RELAY)try{fetch(RELAY+'?go=1',{mode:'no-cors'}).catch(function(){})}catch(e){}}
   var t; try{t=localStorage.getItem('vitrina_demo_token')}catch(e){}
   if(!t){t=(Date.now().toString(36)+Math.random().toString(36).slice(2,10)).slice(0,16);try{localStorage.setItem('vitrina_demo_token',t)}catch(e){}}
   var mx=document.getElementById('vdMax'),tg=document.getElementById('vdTg'),tx=document.getElementById('vdTxt'),bt=document.getElementById('vdBtns');
@@ -206,8 +208,8 @@ body.qz-lock{overflow:hidden}
     tx.innerHTML=B('Вы мастер? Шаг 1 из 3')+'Подключите уведомления — и получите заявку с этого сайта так, как её получает мастер:';
   }
   function check(){fetch(FN+'?route=demo-status&t='+t).then(function(r){return r.json()}).then(function(j){st.max=!!j.max;st.tg=!!j.tg;render()}).catch(function(){})}
-  render();check();document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});setInterval(function(){if(!document.hidden)check()},8000);
-  window.vitrinaDemoSend=function(lead){try{fetch(FN+'?route=demo-lead&t='+t,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({lead:lead})})}catch(e){}
+  render();check();document.addEventListener('visibilitychange',function(){if(!document.hidden){ping();check();setTimeout(check,4000)}});setInterval(function(){if(!document.hidden)check()},8000);
+  window.vitrinaDemoSend=function(lead){try{fetch(FN+'?route=demo-lead&t='+t,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({lead:lead})}).then(ping,ping)}catch(e){}
     sent=true;try{localStorage.setItem('vitrina_demo_sent','1')}catch(e){}render();try{document.getElementById('vdemo').scrollIntoView({behavior:'smooth'})}catch(e){}};
 })();
 </script>
