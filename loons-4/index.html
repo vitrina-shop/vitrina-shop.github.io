@@ -310,6 +310,12 @@ p,li,dd,.sub{text-wrap:pretty}
 .foot .docs{display:flex;flex-direction:column;gap:6px}
 .foot .docs a{color:inherit}
 @media(max-width:860px){.foot{text-align:center;justify-content:center}.foot .docs{align-items:center}}
+
+/* новый логотип-надпись 09.12 */
+.logo.wm{height:auto;display:flex;flex-direction:column;align-items:center;text-decoration:none;line-height:1}
+.wm1{font:400 26px/1 var(--serif);letter-spacing:.14em;text-transform:uppercase;color:var(--wine)}
+.wm2{font:700 8.5px/1 var(--caps);letter-spacing:.62em;text-transform:uppercase;color:var(--rose);margin-top:5px;padding-left:.62em}
+@media(max-width:520px){.wm1{font-size:22px}}
 </style>
 </head>
 <body>
@@ -317,7 +323,7 @@ p,li,dd,.sub{text-wrap:pretty}
 
 <header>
   <div class="wrap bar">
-    <a class="logo" href="#" aria-label="Loons Family — на главную"><img src="data:image/webp;base64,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" alt="Loons Family"></a>
+    <a class="logo wm" href="#" aria-label="Loons Family — на главную"><span class="wm1">Loons</span><span class="wm2">family</span></a>
     <nav class="nav" aria-label="Меню"><a href="#about">О школе</a><a href="#course">Курс</a><a href="#works">Работы учениц</a></nav>
     <button class="btn js-choose" type="button">Получить презентацию</button>
   </div>
@@ -358,8 +364,8 @@ p,li,dd,.sub{text-wrap:pretty}
     <div>
       <h2>Давай пройдём этот путь <span class="acc">вместе!</span></h2>
       <p>Я Полина Чащина, основательница ТОП-1 школы по аэродизайну.</p>
-      <p>Мой путь начался в 2018 году с решения не зависеть от мужа и найти любимое дело. Всё получилось — и даже лучше, чем я могла представить!</p>
-      <p>Теперь я помогаю девушкам стать ТОП-мастерами в своём городе, хорошо зарабатывать на красивых воздушных шарах и не быть одной из 100 похожих коллег.</p>
+      <p>Мой путь начался в 2018 году с решения найти любимое дело и вносить свой вклад в семью. Всё получилось — и даже лучше, чем я могла представить!</p>
+      <p>Теперь я помогаю девушкам стать ТОП-мастерами аэродизайна в своём городе и очень хорошо зарабатывать на создании красивых композиций из воздушных шаров.</p>
       <div class="chips">
         <span><b>2 500+</b>учениц</span>
         <span><b>с 2018</b>в аэродизайне</span>
@@ -413,15 +419,15 @@ p,li,dd,.sub{text-wrap:pretty}
     <div class="steps" style="margin-top:32px">
       <div class="step"><b>Получаешь подарочный бокс</b><p>Материалы для работы стоимостью 5 000 ₽ 🎁 Остальное докупаем вместе с наставником.</p></div>
       <div class="step"><b>Смотришь уроки и получаешь обратную связь</b><p>Собираешь первые композиции с наставником, а на живых встречах со мной разбираем любые вопросы.</p></div>
-      <div class="step"><b>Создаёшь бренд и ищешь клиентов</b><p>Наш опытный маркетолог расскажет о простых способах для новичков.</p></div>
-      <div class="step last"><b>Через 10–14 дней берёшь заказы</b><p>И зарабатываешь уже во время обучения от 50 000 ₽.</p></div>
+      <div class="step"><b>Создаёшь бренд и берёшь первые заказы</b><p>Наш опытный маркетолог расскажет о простых способах для новичков.</p></div>
+      <div class="step last"><b>Осваиваешь профессию</b><p>И уже во время обучения зарабатываешь от 50 000 ₽.</p></div>
     </div>
   </div>
 </section>
 
 <section class="diploma">
   <div class="wrap">
-    <span class="eyebrow">для лучших студенток</span>
+    <span class="eyebrow">для прошедших обучение</span>
     <h2>Диплом о профессиональной<span class="acc">переподготовке</span></h2>
     <p class="sub">С присвоением квалификации в сфере аэродизайна.</p>
     <div class="carousel" id="dip-track">
@@ -495,16 +501,6 @@ p,li,dd,.sub{text-wrap:pretty}
 </section>
 
 <dialog id="zoom" aria-label="История ученицы"><button class="x" type="button" aria-label="Закрыть">×</button><img id="zoom-img" alt="История ученицы"></dialog>
-
-<section class="gift" style="padding-top:0">
-  <div class="wrap">
-    <div class="gift-box">
-      <span class="eyebrow">бесплатный мастер-класс от нас ❤️‍🔥</span>
-      <h2>«Подарок своими руками <span class="acc">за 30 минут»</span></h2>
-      <a class="btn" href="https://t.me/loonsistersshcoolbot/aboutme?startapp=a_5jFcThgAq8qYnWF0MKVWNj_lp_utmtgpolina" target="_blank" rel="noopener">Смотреть бесплатно</a>
-    </div>
-  </div>
-</section>
 
 <footer>
   <div class="wrap">
