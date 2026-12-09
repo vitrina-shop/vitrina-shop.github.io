@@ -316,6 +316,10 @@ p,li,dd,.sub{text-wrap:pretty}
 .wm1{font:400 26px/1 var(--serif);letter-spacing:.14em;text-transform:uppercase;color:var(--wine)}
 .wm2{font:700 8.5px/1 var(--caps);letter-spacing:.62em;text-transform:uppercase;color:var(--rose);margin-top:5px;padding-left:.62em}
 @media(max-width:520px){.wm1{font-size:22px}}
+
+/* логотип убран 09.12: на телефоне шапка пустая — скрываем её, кнопка есть внизу */
+@media(max-width:520px){header{display:none}}
+.bar{justify-content:center;gap:40px}
 </style>
 </head>
 <body>
@@ -323,7 +327,6 @@ p,li,dd,.sub{text-wrap:pretty}
 
 <header>
   <div class="wrap bar">
-    <a class="logo wm" href="#" aria-label="Loons Family — на главную"><span class="wm1">Loons</span><span class="wm2">family</span></a>
     <nav class="nav" aria-label="Меню"><a href="#about">О школе</a><a href="#course">Курс</a><a href="#works">Работы учениц</a></nav>
     <button class="btn js-choose" type="button">Получить презентацию</button>
   </div>
