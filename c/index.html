@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Визитка мастера аэродизайна</title>
+<meta name="description" content="Шары на праздник — как связаться с мастером">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Manrope:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#EEF0E6;--card:#FBFAF5;--ink:#3F4430;--soft:#666B52;--acc:#565C45;--on:#F3EFE6;--alt:#F6E2EA;--alt-ink:#565C45}
+body[data-style=zefir]{--bg:#E9DBFB;--card:#FFF7EC;--ink:#6A3B86;--soft:#7E5D96;--acc:#E25A9C;--on:#fff;--alt:#F7C7E8;--alt-ink:#6A3B86}
+body[data-style=bordo]{--bg:#FEF7D6;--card:#FFFDF2;--ink:#67002F;--soft:#7A2C2C;--acc:#67002F;--on:#FEF7D6;--alt:#D3E1DC;--alt-ink:#67002F}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;padding:28px 16px}
+.card{width:100%;max-width:400px;background:var(--card);border-radius:28px;padding:36px 24px 24px;text-align:center}
+.mark{width:64px;height:64px;border-radius:50%;background:var(--alt);color:var(--alt-ink);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-family:'Playfair Display',serif;font-size:28px}
+h1{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:30px;line-height:1.15;margin:0 0 6px}
+.about{margin:0;color:var(--soft);font-size:15px}
+.city{margin:6px 0 0;color:var(--soft);font-size:14px;letter-spacing:.04em}
+.links{display:flex;flex-direction:column;gap:10px;margin:26px 0 8px}
+.links a{display:block;padding:15px 18px;border-radius:999px;text-decoration:none;font-weight:600;font-size:16px;background:var(--acc);color:var(--on)}
+.links a.alt{background:var(--alt);color:var(--alt-ink)}
+.foot{margin:22px 0 0;font-size:12px;color:var(--soft)}
+.foot a{color:var(--soft)}
+.msg{color:var(--soft);font-size:15px}
+</style>
+</head>
+<body data-style="oliva">
+<main class="card" id="card"><p class="msg">Загружаем визитку…</p></main>
+<script>
+var CARDS_URL = 'https://functions.yandexcloud.net/ВСТАВИТЬ_ID_ФУНКЦИИ';
+var BOT = 'https://t.me/vitrina_mig_aero_bot?start=card';
+var DEMO = {name: 'Студия Облако', city: 'Сургут', about: 'Шары на праздник с доставкой', tg: '@oblako_shary', max: 'https://max.ru/', vk: 'https://vk.com/', phone: '+79001234567', style: 'oliva'};
+
+function el(tag, attrs, text) {
+  var e = document.createElement(tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  return e;
+}
+function safeUrl(u, host) {
+  try { var x = new URL(u); return x.protocol === 'https:' && (!host || x.hostname.slice(-host.length) === host) ? x.href : ''; } catch (e) { return ''; }
+}
+function render(c) {
+  var root = document.getElementById('card');
+  root.textContent = '';
+  if (['oliva', 'zefir', 'bordo'].indexOf(c.style) >= 0) document.body.setAttribute('data-style', c.style);
+  document.title = c.name + (c.city ? ' · ' + c.city : '');
+  root.appendChild(el('div', {class: 'mark', 'aria-hidden': 'true'}, (c.name.replace(/^(студия|studio)\s+/i, '').replace(/[«"]/g, '').trim()[0] || '✦').toUpperCase()));
+  root.appendChild(el('h1', {}, c.name));
+  if (c.about) root.appendChild(el('p', {class: 'about'}, c.about));
+  if (c.city) root.appendChild(el('p', {class: 'city'}, c.city));
+  var links = el('div', {class: 'links'}), n = 0;
+  function add(text, href, alt) { if (!href) return; var a = el('a', {href: href, target: '_blank', rel: 'noopener'}, text); if (alt) a.className = 'alt'; links.appendChild(a); n++; }
+  if (c.max) add('Написать в MAX', safeUrl(c.max, 'max.ru'));
+  if (c.tg && /^@[A-Za-z0-9_]{4,32}$/.test(c.tg)) add('Написать в Telegram', 'https://t.me/' + c.tg.slice(1));
+  if (c.vk) add('ВКонтакте', safeUrl(c.vk, 'vk.com'), true);
+  if (c.phone && /^\+?\d{10,13}$/.test(c.phone)) add('Позвонить', 'tel:' + c.phone, true);
+  if (n) root.appendChild(links);
+  var foot = el('p', {class: 'foot'});
+  foot.appendChild(document.createTextNode('Сделано на '));
+  foot.appendChild(el('a', {href: BOT, target: '_blank', rel: 'noopener'}, 'Витрине ✦'));
+  foot.appendChild(document.createTextNode(' — сайты для мастеров аэродизайна'));
+  root.appendChild(foot);
+}
+function fail() {
+  var root = document.getElementById('card');
+  root.textContent = '';
+  root.appendChild(el('p', {class: 'msg'}, 'Визитка не найдена. Проверьте ссылку.'));
+  var f = el('p', {class: 'foot'}); f.appendChild(el('a', {href: BOT}, 'Сделать свою визитку бесплатно ✦')); root.appendChild(f);
+}
+(function () {
+  var id = decodeURIComponent(location.search.replace(/^\?/, '').split('&')[0] || '').toLowerCase();
+  if (id === 'demo') return render(DEMO);
+  if (!/^[a-z0-9-]{3,40}$/.test(id)) return fail();
+  fetch(CARDS_URL + '?route=card-get&id=' + encodeURIComponent(id)).then(function (r) { return r.json(); })
+    .then(function (j) { if (j && j.ok && j.card && j.card.name) render(j.card); else fail(); })
+    .catch(fail);
+})();
+</script>
+</body>
+</html>
